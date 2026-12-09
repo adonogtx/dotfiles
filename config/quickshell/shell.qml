@@ -1,6 +1,6 @@
 // Gus · Quickshell entry point. One pill per screen (desktop.md, Bar) and one Launcher.
 // A click on the pill opens the Control Center; keys reach it through IPC:
-//   quickshell ipc call menus toggle wifi | bluetooth | sound | display | battery | control | calendar
+//   quickshell ipc call menus toggle wifi | bluetooth | sound | display | battery | power | control | calendar
 //   quickshell ipc call launcher toggle
 //   quickshell ipc call level brightness    (from the brightness keys, after brightnessctl)
 import Quickshell
@@ -15,7 +15,7 @@ ShellRoot {
     property string section: "main"
     property var menuPill: null       // the pill that holds the open panel
 
-    // kind: wifi, bluetooth, sound, microphone, display, battery, control (main view) or calendar.
+    // kind: wifi, bluetooth, sound, microphone, display, battery, power, control (main view) or calendar.
     function toggle(kind, pill) {
         const menu = kind === "calendar" ? "calendar" : "control"
         const section = kind === "control" || kind === "calendar" ? "main"

@@ -1,6 +1,7 @@
 // Footer of the open pill (pill-spec.md, Footer), height 22: あ on the left (13, secondary;
 // label while Mozc is active; a click toggles the input method), then the workspace dots;
-// on the right the Calendar link (icon 14, text 12, chevron 13, all secondary).
+// on the right the power icon (14, secondary, label on hover; opens the Power section),
+// then, 12 apart, the Calendar link (icon 14, text 12, chevron 13, all secondary).
 import Quickshell
 import Quickshell.Io
 import QtQuick
@@ -8,6 +9,7 @@ import QtQuick
 Item {
     id: footer
     signal calendarRequested()
+    signal powerRequested()
     property bool japanese: false
 
     implicitHeight: 22
@@ -37,6 +39,25 @@ Item {
             }
         }
         WorkspaceDots { anchors.verticalCenter: parent.verticalCenter }
+    }
+
+    Glyph {
+        id: power
+        name: "power"
+        width: 14; height: 14
+        anchors.right: link.left
+        anchors.rightMargin: 12
+        anchors.verticalCenter: parent.verticalCenter
+        color: powerMouse.containsMouse ? Theme.label : Theme.secondary
+        Behavior on color { ColorAnimation { duration: Theme.fast } }
+        MouseArea {
+            id: powerMouse
+            anchors.fill: parent
+            anchors.margins: -4
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: footer.powerRequested()
+        }
     }
 
     Row {

@@ -81,6 +81,7 @@ The fill is always the label color. It reports a level, not a state.
 | Row | after the line, height 22 |
 | Left | あ, 13, secondary |
 | Then | workspace dots, gap 5: active 18 × 6 in label, with windows 6 × 6 in secondary, empty 6 × 6 in tertiary, all rounding 3 |
+| Power | power icon 14 secondary, on the right before the Calendar group, gap 12; label on hover (140 ms); opens the Power section |
 | Right | calendar icon 14 secondary, "Calendar" 12 secondary, chevron 13 secondary; the whole group opens the calendar |
 
 ## Section header
@@ -143,6 +144,19 @@ OUTPUT label, segmented control (only with more than one device; otherwise the d
 ## Display section
 
 BRIGHTNESS label and slider, TEXT SIZE label and segmented control, line, Night Shift row with a switch. Same parts as above.
+
+## Power section
+
+Header title "Power". Rows in the Rows (Wi-Fi, Bluetooth) style: height 40, rounding 10, icon 16 secondary, name 14 label. Order: Lock (`lock`), Suspend (`moon`), line, Log out (`logout`), Restart (`refresh`), Shut down (`power`).
+
+| Part | Value |
+|---|---|
+| Lock, Suspend | one click: the pill closes, then the action runs |
+| Log out, Restart, Shut down | first click arms the row: tile background, icon in label, detail "Click again" (12, label) on the right |
+| Second click | within 3 s on the armed row: the pill closes, then the action runs |
+| Cancel | after 3 s, or a click on another row, the armed row returns to normal (140 ms) |
+
+Status: done and tested 2026-12-09: footer icon and hover, Super + Escape open and close, back chevron, Escape, Lock, Suspend and wake with lock, confirm state, 3 s timeout, cancel by another row, Restart disarmed by Lock. Log out runs the `hl.dsp.exit()` dispatcher through `hyprctl eval`; every action runs 300 ms after the pill starts closing (`desktop.md`, Control Center).
 
 ## Calendar
 

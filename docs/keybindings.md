@@ -57,4 +57,5 @@ Vim keys move focus. Source: `config/hypr/modules/binds.lua`.
 | Super + Shift + A | Control Center, Sound |
 | Super + Shift + B | Control Center, Bluetooth |
 | Super + Shift + E | Log out |
+| Super + Escape | Open the pill on Power |
 | Volume, brightness, media keys | Work everywhere, also on the lock screen |

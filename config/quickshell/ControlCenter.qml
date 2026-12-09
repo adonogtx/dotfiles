@@ -16,7 +16,7 @@ import QtQuick
 Column {
     id: cc
     property var host
-    property string section: "main"     // main, wifi, bluetooth, sound, display, battery
+    property string section: "main"     // main, wifi, bluetooth, sound, display, battery, power
     spacing: Theme.blockGap
 
     // State
@@ -139,7 +139,7 @@ Column {
     SectionHeader {
         visible: cc.section !== "main"
         width: parent.width
-        title: ({ wifi: "Wi-Fi", bluetooth: "Bluetooth", sound: "Sound", display: "Display", battery: "Battery" })[cc.section] || ""
+        title: ({ wifi: "Wi-Fi", bluetooth: "Bluetooth", sound: "Sound", display: "Display", battery: "Battery", power: "Power" })[cc.section] || ""
         onBack: cc.host.switchTo("main")
     }
 
@@ -151,6 +151,7 @@ Column {
                        : cc.section === "sound" ? soundSection
                        : cc.section === "display" ? displaySection
                        : cc.section === "battery" ? batterySection
+                       : cc.section === "power" ? powerSection
                        : null
     }
     Component { id: wifiSection; WifiSection {} }
@@ -158,6 +159,7 @@ Column {
     Component { id: soundSection; SoundSection { panel: cc } }
     Component { id: displaySection; DisplaySection { panel: cc } }
     Component { id: batterySection; BatterySection { panel: cc } }
+    Component { id: powerSection; PowerSection { panel: cc } }
 
     // Main view: five circles in equal columns
 
@@ -297,5 +299,6 @@ Column {
         visible: cc.section === "main" && cc.hasFooter
         width: parent.width
         onCalendarRequested: cc.host.openCalendar()
+        onPowerRequested: cc.host.switchTo("power")
     }
 }

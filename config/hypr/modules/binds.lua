@@ -78,6 +78,7 @@ bind("SHIFT + W",            exec(app.menu .. " wifi"))
 bind("SHIFT + A",            exec(app.menu .. " sound"))
 bind("SHIFT + B",            exec(app.menu .. " bluetooth"))
 try("exit", function() bind("SHIFT + E", hl.dsp.exit()) end)
+bind("Escape",               exec(app.menu .. " power"))
 
 -- Hardware keys, also while locked
 local hw = { locked = true, repeating = true }
